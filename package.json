@@ -1,0 +1,99 @@
+{
+  "name": "grb-mod-manager",
+  "productName": "GRB Mod Manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ghost Recon Breakpoint mod library, profiles and verified archive repacking",
+  "main": "dist/desktop/main.js",
+  "scripts": {
+    "start": "npm run build:bridge && npm run build && electron .",
+    "build:bridge": "dotnet publish proof/AnvilProof.csproj -c Release -o runtime/win-x64 --nologo",
+    "dev": "npm start",
+    "build": "tsc -p desktop && tsc --noEmit && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "package": "npm run build:bridge && npm run build && node scripts/package.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:auto": "node scripts/auto-smoke.mjs",
+    "test:gear": "node scripts/gear-proof.mjs",
+    "smoke:gear": "node scripts/auto-smoke.mjs --gear",
+    "changeset": "changeset",
+    "version:release": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@sigstore/bundle": "5.0.1",
+    "@sigstore/tuf": "5.0.2",
+    "@sigstore/verify": "4.1.5",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "semver": "7.8.6",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.2.0",
+    "@electron/asar": "^4.3.4",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/semver": "7.8.0",
+    "@types/yauzl": "^3.4.0",
+    "@types/yazl": "^3.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "resedit": "^3.1.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "yazl": "^3.3.1"
+  },
+  "author": "Marlon Marcello",
+  "homepage": "https://github.com/marlonmarcello/grb-mod-manager",
+  "repository": "github:marlonmarcello/grb-mod-manager",
+  "build": {
+    "appId": "com.marlonmarcello.grbmodmanager",
+    "directories": {
+      "output": "artifacts"
+    },
+    "files": [
+      "dist/desktop/*.js",
+      "dist/ui/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime/win-x64",
+        "to": "bridge"
+      },
+      {
+        "from": "runtime/licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "desktop/update-installer.ps1",
+        "to": "update-installer.ps1"
+      }
+    ],
+    "win": {
+      "icon": "runtime/emblem.ico",
+      "target": [
+        "nsis"
+      ],
+      "signExecutable": false
+    },
+    "nsis": {
+      "guid": "58dd6f09-5e98-483c-9159-a03e6079baa9",
+      "artifactName": "GRB-Mod-Manager-v${version}-setup.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    },
+    "npmRebuild": false,
+    "publish": null
+  }
+}
