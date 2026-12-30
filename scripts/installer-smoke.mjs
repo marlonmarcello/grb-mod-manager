@@ -1,12 +1,14 @@
 // Invoked only on GitHub's disposable Windows runner after the NSIS install.
 import { _electron } from 'playwright-core'
 import { strict as assert } from 'node:assert'
-import { mkdir, writeFile, mkdtemp } from 'node:fs/promises'
+import { mkdir, writeFile, mkdtemp, realpath } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 
 assert.equal(process.env.RUNNER_ENVIRONMENT, 'github-hosted')
-const root = await mkdtemp(join(tmpdir(), 'grb-installed-'))
+// The Windows runner exposes TEMP via an 8.3 alias. The manager checks that
+// its storage folders match their canonical paths before opening the window.
+const root = await mkdtemp(join(await realpath(tmpdir()), 'grb-installed-'))
 const profile = join(root, 'profile')
 const prefs = join(root, 'GRB Mod Manager', 'Updates')
 await mkdir(prefs, { recursive: true })
