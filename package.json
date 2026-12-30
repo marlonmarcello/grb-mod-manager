@@ -53,6 +53,12 @@
     "yazl": "^3.3.1"
   },
   "author": "Marlon Marcello",
+  "overrides": {
+    "tar@7": "8.2.3",
+    "minimatch@9": "11.0.28",
+    "minimatch@10": "11.0.28",
+    "semver@7.7.4": "7.8.6"
+  },
   "homepage": "https://github.com/marlonmarcello/grb-mod-manager",
   "repository": "github:marlonmarcello/grb-mod-manager",
   "build": {
