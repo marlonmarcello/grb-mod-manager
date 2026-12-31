@@ -163,7 +163,13 @@ try {
           tag_name: 'v99.0.0',
           prerelease: true,
           published_at: '2026-10-10T00:00:00Z',
-          body: '### Improvements\n\n- Support for new animation files.\n- Clearer archive diagnostics.',
+          body: [
+            '### Improvements',
+            '',
+            '- Support for new animation files. ([#12](https://github.com/marlonmarcello/grb-mod-manager/pull/12))',
+            '  - Clearer archive diagnostics. ([`da662f9`](https://github.com/marlonmarcello/grb-mod-manager/commit/da662f9))',
+            '- 1234567: Fixed [#34](https://github.com/marlonmarcello/grb-mod-manager/issues/34).',
+          ].join('\n'),
           assets: [{ state: 'uploaded', name: 'GRB-Mod-Manager-v99.0.0-win-x64.zip', size: 123456789 }],
         },
       ])
@@ -176,7 +182,11 @@ try {
   await screenshot('update-settings')
   await click('Update')
   await page.getByText('Changelog', { exact: true }).click()
-  await page.getByText(/Clearer archive diagnostics/).waitFor()
+  assert.deepEqual(await page.locator('.changelog .changeLine').allTextContents(), [
+    'Support for new animation files. (#12)',
+    'Clearer archive diagnostics. (da662f9)',
+    'Fixed #34.',
+  ])
   await screenshot('update-modal')
   await click('Download ZIP')
   assert.deepEqual(await app.evaluate(() => globalThis.links), [
