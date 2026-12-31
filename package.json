@@ -1,7 +1,7 @@
 {
   "name": "grb-mod-manager",
   "productName": "GRB Mod Manager",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Ghost Recon Breakpoint mod library, profiles and verified archive repacking",
   "main": "dist/desktop/main.js",
