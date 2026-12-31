@@ -113,6 +113,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Changesets traces each entry to the commit that introduced it.
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
@@ -132,6 +134,8 @@ jobs:
           fi
       - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         if: steps.main-tip.outputs.current == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         with:
           version-script: npm run version:release
           pr-title: Version GRB Mod Manager

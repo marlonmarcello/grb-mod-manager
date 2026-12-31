@@ -20,7 +20,7 @@ UE 3.0 distributes a whole base archive as well as individual records for a nest
 
 ## Gear and mixed profiles
 
-The packaged bridge accepts a verified selection of ZIPs. The standalone PowerShell runner still exercises the original UE-only case. The [manager guide](../README.md) lists the gear test commands.
+The packaged bridge accepts a verified selection of ZIPs. The standalone PowerShell runner still exercises the original UE-only case. The [contributing guide](../CONTRIBUTING.md#gear) lists the gear test commands.
 
 On the tested game build, both gear ZIPs work independently and together at the archive level, with and without UE. All six combinations passed. The two gear ZIPs target different existing BuildTables and supply four new resource containers in total. The bridge unpacks the patch once, verifies a clean round trip for each targeted container, then applies both types of changes before repacking. The final checks include all 2,459 Teammate records and, when selected, all 61,462 UE database records. Every unrelated patch payload and decoded prefetch object must match.
 
@@ -63,7 +63,7 @@ Supply the folder containing GRB.exe. Use the exact UE 3.0 ZIP for this standalo
 
 ## Packaged Windows manager
 
-Follow the [manager guide](../README.md) for setup, repacking, backups and automated testing. The standalone script above is read-only with respect to the game. The desktop app can change game archives after a repack or restore confirmation.
+See the [user guide](../docs/user-guide.md) for setup, repacking and backups, or the [contributing guide](../CONTRIBUTING.md#archive-integration-tests) for automated tests. The standalone script above is read-only with respect to the game. The desktop app can change game archives after a repack or restore confirmation.
 
 ## Scope and limitations
 

@@ -97,10 +97,19 @@ export function UpdatePreferences({ state, send }: Props) {
   )
 }
 
+// Keep Changesets references as text. Only the GitHub release button opens a URL.
+function noteText(line: string) {
+  return line.replace(
+    /\[(#\d+|`[0-9a-f]{7,40}`)\]\(https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(?:pull|issues|commit)\/[0-9a-f]+\)/gi,
+    (_, label: string) => label.replaceAll('`', ''),
+  )
+}
+
 function Changelog({ notes }: { notes: string }) {
   return (
     <div className="bodyText">
-      {(notes || 'No release notes were provided.').split(/\r?\n/).map((line, index) => {
+      {(notes || 'No release notes were provided.').split(/\r?\n/).map((raw, index) => {
+        const line = noteText(raw.trim())
         const heading = /^#{1,6}\s+(.+)$/.exec(line)
         if (heading) return <strong key={index}>{heading[1]}</strong>
         const bullet = /^[-*]\s+(?:[0-9a-f]{7,40}: )?(.+)$/.exec(line)
