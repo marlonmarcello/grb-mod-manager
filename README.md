@@ -1,6 +1,7 @@
 <h1 align="center"><img src="ui/assets/emblem.svg" width="32" alt=""> GRB Mod Manager</h1>
 
 <p align="center">
+  What started as a collection of scripts for AnvilToolkit slowly turned into a mod manager.<br/>
   Drop in your <strong>Ghost Recon Breakpoint</strong> mods, pick a profile and launch the game.
 </p>
 
@@ -40,10 +41,8 @@
 
 ## Compatibility
 
-This Windows preview supports selected ZIPs, including Unlock Everything 3.0, gear, hairstyles and animations. You can store RAR and 7z files in the Library, but only [compatible ZIPs](docs/compatibility.md) can be repacked.
-
-[User guide](docs/user-guide.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
-
 [![Latest release](https://img.shields.io/github/v/release/marlonmarcello/grb-mod-manager?include_prereleases&color=b8eb6a)](https://github.com/marlonmarcello/grb-mod-manager/releases)
 [![Downloads](https://img.shields.io/github/downloads/marlonmarcello/grb-mod-manager/total?color=b8eb6a)](https://github.com/marlonmarcello/grb-mod-manager/releases)
 [![Windows build and tests](https://img.shields.io/github/actions/workflow/status/marlonmarcello/grb-mod-manager/windows.yml?branch=main&label=build)](https://github.com/marlonmarcello/grb-mod-manager/actions/workflows/windows.yml)
+
+This Windows preview supports selected ZIPs, including Unlock Everything 3.0, gear, hairstyles and animations. You can store RAR and 7z files in the Library, but only [compatible ZIPs](docs/compatibility.md) can be repacked.
